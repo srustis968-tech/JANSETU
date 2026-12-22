@@ -1,3 +1,4 @@
+const path = require("path");
 const dotenv = require("dotenv");
 const express = require("express");
 const cors = require("cors");
@@ -16,30 +17,61 @@ dotenv.config();
 
 const app = express();
 const PORT = Number(process.env.PORT) || 5000;
+const FRONTEND_DIR = path.resolve(__dirname, "..", "frontend");
 
-// Parse comma-separated allowed CORS origins from environment variable
-const rawOrigins = process.env.CORS_ORIGIN || "http://127.0.0.1:5500";
+// Trust Render / reverse-proxy headers so req.protocol reflects HTTPS in production
+app.set("trust proxy", 1);
+
+// Parse comma-separated allowed CORS origins from environment variable + Render URL
+const rawOrigins = [process.env.CORS_ORIGIN || "http://127.0.0.1:5500", process.env.RENDER_EXTERNAL_URL || ""]
+  .filter(Boolean)
+  .join(",");
 const allowedOrigins = rawOrigins
   .split(",")
-  .map((origin) => origin.trim())
+  .map((origin) => origin.trim().replace(/\/+$/, ""))
   .filter(Boolean);
 
-// Security headers
-app.use(helmet());
-
-// CORS configuration driven by CORS_ORIGIN
+// Security headers with CSP configured for JANSETU frontend assets, Google Fonts, and Firebase Auth SDK
 app.use(
-  cors({
-    origin(origin, callback) {
-      // Allow non-browser / same-origin requests without an Origin header (e.g., health checks)
-      if (!origin || allowedOrigins.includes(origin)) {
-        return callback(null, true);
+  helmet({
+    contentSecurityPolicy: {
+      directives: {
+        defaultSrc: ["'self'"],
+        scriptSrc: ["'self'", "https://www.gstatic.com", "https://apis.google.com"],
+        scriptSrcAttr: ["'unsafe-inline'"],
+        styleSrc: ["'self'", "'unsafe-inline'", "https://fonts.googleapis.com"],
+        fontSrc: ["'self'", "https://fonts.gstatic.com", "data:"],
+        imgSrc: ["'self'", "data:", "https:"],
+        connectSrc: [
+          "'self'",
+          "http://localhost:5000",
+          "http://127.0.0.1:5000",
+          "https://identitytoolkit.googleapis.com",
+          "https://securetoken.googleapis.com",
+          "https://www.googleapis.com",
+          "https://firebaseinstallations.googleapis.com",
+          "https://*.firebaseapp.com"
+        ],
+        frameSrc: ["'self'", "https://*.firebaseapp.com"]
       }
-      const corsError = new Error("CORS policy: Origin not allowed.");
-      corsError.statusCode = 403;
-      return callback(corsError);
-    },
-    credentials: true
+    }
+  })
+);
+
+// CORS configuration: allow same-origin host (Render single-host) and configured CORS_ORIGIN entries
+app.use(
+  cors((req, callback) => {
+    const requestOrigin = (req.headers.origin || "").replace(/\/+$/, "");
+    const host = req.get("host");
+    const sameOrigin = host ? `${req.protocol}://${host}` : "";
+
+    if (!requestOrigin || requestOrigin === sameOrigin || allowedOrigins.includes(requestOrigin)) {
+      return callback(null, { origin: true, credentials: true });
+    }
+
+    const corsError = new Error("CORS policy: Origin not allowed.");
+    corsError.statusCode = 403;
+    return callback(corsError);
   })
 );
 
@@ -70,8 +102,19 @@ app.use("/api/schemes", requireDatabase, publicSchemeRouter);
 // Personalized rule-based recommendations
 app.use("/api/recommendations", requireDatabase, recommendationRoutes);
 
+// Return JSON 404 for unmatched API routes before serving static frontend files
+app.use("/api", (req, res) => {
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.method} ${req.originalUrl}`
+  });
+});
+
+// Serve frontend static files so Render can host the complete app as a single service
+app.use(express.static(FRONTEND_DIR));
+
 /**
- * 404 Not Found handler for unmatched API routes
+ * 404 Not Found handler for unmatched routes
  */
 app.use((req, res) => {
   res.status(404).json({

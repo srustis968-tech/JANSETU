@@ -13,7 +13,7 @@
 
   window.JANSETU_API_BASE_URL =
     window.JANSETU_API_BASE_URL ||
-    (isLocalHost ? "http://localhost:5000" : "");
+    (isLocalHost ? "http://localhost:5000" : window.location.origin);
 
   // Replace empty strings with your Firebase Web App config from Firebase Console
   window.JANSETU_FIREBASE_CONFIG = window.JANSETU_FIREBASE_CONFIG || {
