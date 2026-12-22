@@ -1,0 +1,53 @@
+:root {
+  /* Brand Palette: Dark Navy Blue, Government-inspired Green, White, Light Grey */
+  --navy-950: #071426;
+  --navy-900: #0b1f3a;
+  --navy-800: #132e53;
+  --navy-700: #1b4072;
+  --navy-100: #e7eef7;
+
+  --green-800: #0d5432;
+  --green-700: #136f43;
+  --green-600: #188652;
+  --green-100: #e6f4ec;
+
+  --white: #ffffff;
+  --bg-page: #f4f6f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #eaeff5;
+
+  --text-primary: #111c2d;
+  --text-secondary: #435267;
+  --text-muted: #64748b;
+  --text-inverse: #ffffff;
+
+  --border-light: #dce4ee;
+  --border-strong: #bcc8d6;
+
+  /* Semantic Status Colours (Eligibility & Alerts) */
+  --status-match-bg: #e6f4ec;
+  --status-match-text: #0d5432;
+  --status-verify-bg: #fef5e2;
+  --status-verify-text: #8a5300;
+  --status-nomatch-bg: #fdecec;
+  --status-nomatch-text: #991b1b;
+  --sample-bg: #eef2ff;
+  --sample-text: #1e3a8a;
+
+  /* Typography */
+  --font-sans: "Plus Jakarta Sans", "Noto Sans Kannada", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+
+  /* Spacing & Layout */
+  --container-max: 1200px;
+  --header-height: 76px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 14px;
+
+  /* Elevation */
+  --shadow-xs: 0 1px 2px rgba(11, 31, 58, 0.05);
+  --shadow-sm: 0 2px 8px rgba(11, 31, 58, 0.07);
+  --shadow-md: 0 8px 24px rgba(11, 31, 58, 0.1);
+
+  --transition-fast: 150ms ease;
+}

@@ -1,0 +1,295 @@
+/* User Profile Completion UI (Reuses variables.css, base.css, style.css, auth.css) */
+
+.profile-main {
+  min-height: calc(100vh - var(--header-height) - 180px);
+  padding: 2.5rem 0 4rem;
+  background-color: var(--bg-page);
+}
+
+.profile-layout {
+  display: grid;
+  grid-template-columns: 300px 1fr;
+  gap: 1.75rem;
+  align-items: start;
+}
+
+.profile-sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + 1.25rem);
+  display: grid;
+  gap: 1.25rem;
+}
+
+.profile-status-card,
+.profile-privacy-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--navy-900);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.profile-privacy-card {
+  border-top-color: var(--green-700);
+}
+
+.profile-status-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin-bottom: 0.65rem;
+}
+
+.profile-status-title {
+  margin: 0;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.profile-percent {
+  font-size: 1.1rem;
+  font-weight: 800;
+  color: var(--green-700);
+}
+
+.progress-track {
+  width: 100%;
+  height: 10px;
+  background-color: var(--bg-subtle);
+  border-radius: 999px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background-color: var(--green-700);
+  border-radius: 999px;
+  transition: width 200ms ease;
+}
+
+.profile-status-desc {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--text-secondary);
+}
+
+.profile-privacy-title {
+  margin: 0 0 0.5rem;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.profile-privacy-list {
+  margin: 0;
+  padding-left: 1.15rem;
+  display: grid;
+  gap: 0.45rem;
+  font-size: 0.82rem;
+  color: var(--text-secondary);
+}
+
+/* Profile Form Container */
+.profile-card {
+  background-color: var(--white);
+  border: 1px solid var(--border-light);
+  border-top: 4px solid var(--green-700);
+  border-radius: var(--radius-lg);
+  padding: 2rem;
+  box-shadow: var(--shadow-sm);
+}
+
+.profile-card-header {
+  padding-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-light);
+}
+
+.profile-card-title {
+  margin: 0.5rem 0 0.35rem;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--navy-900);
+}
+
+.profile-card-subtitle {
+  margin: 0;
+  font-size: 0.92rem;
+  color: var(--text-secondary);
+}
+
+.profile-form {
+  display: grid;
+  gap: 1.75rem;
+}
+
+.profile-section {
+  border: 1px solid var(--border-light);
+  border-radius: var(--radius-md);
+  padding: 1.35rem;
+  background-color: #fafcfe;
+}
+
+.profile-section-category {
+  background-color: var(--white);
+  border-left: 4px solid var(--navy-900);
+}
+
+.profile-section-category[hidden] {
+  display: none;
+}
+
+.profile-section-header {
+  margin-bottom: 1.15rem;
+}
+
+.profile-section-title {
+  margin: 0 0 0.25rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: var(--navy-900);
+}
+
+.profile-section-desc {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--text-secondary);
+}
+
+.form-grid-2 {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 1rem 1.25rem;
+}
+
+.form-group-full {
+  grid-column: 1 / -1;
+}
+
+.form-select {
+  width: 100%;
+  padding: 0.72rem 0.9rem;
+  font-size: 0.94rem;
+  color: var(--text-primary);
+  background-color: var(--white);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-select:focus {
+  outline: none;
+  border-color: var(--green-700);
+  box-shadow: 0 0 0 3px rgba(19, 111, 67, 0.14);
+}
+
+.form-select.is-invalid {
+  border-color: #b91c1c;
+  background-color: #fffafa;
+}
+
+/* Beneficiary Category Selector Cards */
+.category-radio-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.75rem;
+}
+
+.category-radio-option {
+  position: relative;
+}
+
+.category-radio-input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+
+.category-radio-label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  background-color: var(--white);
+  cursor: pointer;
+  transition: border-color var(--transition-fast), background-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.category-radio-label strong {
+  font-size: 0.92rem;
+  color: var(--navy-900);
+}
+
+.category-radio-label span {
+  font-size: 0.78rem;
+  color: var(--text-secondary);
+}
+
+.category-radio-input:checked + .category-radio-label {
+  border-color: var(--green-700);
+  background-color: var(--green-100);
+  box-shadow: 0 0 0 2px rgba(19, 111, 67, 0.2);
+}
+
+.category-radio-input:focus-visible + .category-radio-label {
+  outline: 2px solid var(--green-600);
+  outline-offset: 2px;
+}
+
+.profile-category-placeholder {
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  padding: 1.5rem;
+  text-align: center;
+  color: var(--text-secondary);
+  background-color: var(--bg-page);
+  font-size: 0.9rem;
+}
+
+.profile-category-placeholder[hidden] {
+  display: none;
+}
+
+.profile-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.85rem;
+  padding-top: 0.5rem;
+}
+
+.profile-actions-right {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 960px) {
+  .profile-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .profile-sidebar {
+    position: static;
+  }
+}
+
+@media (max-width: 680px) {
+  .profile-card {
+    padding: 1.25rem;
+  }
+
+  .form-grid-2,
+  .category-radio-grid {
+    grid-template-columns: 1fr;
+  }
+}

@@ -1,0 +1,21 @@
+{
+  "watch": [
+    "server.js",
+    "config",
+    "controllers",
+    "middleware",
+    "models",
+    "routes",
+    "services"
+  ],
+  "ext": "js,mjs,cjs,json",
+  "ignore": [
+    "seeds/**",
+    "node_modules/**",
+    "logs/**",
+    "*.log",
+    "*.tmp",
+    "package-lock.json"
+  ],
+  "delay": 1000
+}

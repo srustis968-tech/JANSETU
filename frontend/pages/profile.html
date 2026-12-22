@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitleProfile">Complete Citizen Profile — JANSETU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+  <link rel="stylesheet" href="../css/profile.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skipToContent">Skip to main content</a>
+
+  <!-- Top Utility Strip -->
+  <div class="gov-strip">
+    <div class="container gov-strip-inner">
+      <div class="gov-strip-note">
+        <span class="gov-strip-dot" aria-hidden="true"></span>
+        <span data-i18n="topNotice">Karnataka Government Schemes Information &amp; Alert System</span>
+      </div>
+      <div class="gov-strip-actions">
+        <div class="lang-switcher" role="group" aria-label="Language switcher" data-i18n-aria-label="ariaLangSwitcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-btn" data-lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="../index.html" class="brand-link" aria-label="JANSETU Home">
+        <div class="brand-logo-wrap">
+          <img
+            src="../assets/images/jansetu-logo.jpg"
+            alt="JANSETU Official Logo"
+            class="brand-logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+          />
+          <span class="brand-logo-fallback">JANSETU</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">JANSETU</span>
+          <span class="brand-tagline" data-i18n="tagline">Connecting People with Government Benefits.</span>
+        </div>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="navMenu"
+        aria-label="Toggle navigation menu"
+        data-i18n-aria-label="ariaToggleNav"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link" data-i18n="navHome">Home</a></li>
+          <li><a href="../index.html#categories" class="nav-link" data-i18n="navCategories">Categories</a></li>
+          <li><a href="../index.html#schemes" class="nav-link" data-i18n="navSchemes">Search Schemes</a></li>
+          <li><a href="dashboard.html" class="nav-link" data-i18n="navDashboard">Dashboard</a></li>
+          <li><a href="profile.html" class="nav-link" aria-current="page" data-i18n="navProfile">Profile</a></li>
+        </ul>
+        <div class="nav-auth">
+          <a href="login.html" class="btn btn-outline btn-sm" data-i18n="btnLogin">Login</a>
+          <a href="register.html" class="btn btn-primary btn-sm" data-i18n="btnRegister">Register</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="profile-main">
+    <div class="container">
+      <div class="auth-breadcrumb">
+        <a href="../index.html" class="auth-back-link">&larr; <span data-i18n="backToHome">Back to Homepage</span></a>
+      </div>
+
+      <div class="profile-layout">
+        <!-- Sidebar: Live Completion & Privacy Promise -->
+        <aside class="profile-sidebar">
+          <section class="profile-status-card" aria-labelledby="profileStatusTitle">
+            <div class="profile-status-head">
+              <h2 class="profile-status-title" id="profileStatusTitle" data-i18n="profileStatusTitle">Profile Completion</h2>
+              <span class="profile-percent" id="profilePercentText">0%</span>
+            </div>
+            <div class="progress-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="profileProgressBar">
+              <div class="progress-fill" id="profileProgressFill"></div>
+            </div>
+            <p class="profile-status-desc" data-i18n="profileStatusDesc">
+              Fill in your personal details and select your beneficiary category to unlock scheme matching.
+            </p>
+          </section>
+
+          <section class="profile-privacy-card" aria-labelledby="profilePrivacyTitle">
+            <h2 class="profile-privacy-title" id="profilePrivacyTitle" data-i18n="profilePrivacyTitle">Data Minimization Promise</h2>
+            <ul class="profile-privacy-list">
+              <li data-i18n="profilePrivacy1">We only collect fields required for eligibility matching.</li>
+              <li data-i18n="profilePrivacy2">No Aadhaar, PAN, or bank account numbers are collected here.</li>
+              <li data-i18n="profilePrivacy3">Saved locally in this UI preview until database integration.</li>
+            </ul>
+          </section>
+        </aside>
+
+        <!-- Main Profile Form Card -->
+        <section class="profile-card" aria-labelledby="profileCardTitle">
+          <div class="profile-card-header">
+            <span class="badge badge-sample" data-i18n="profileBadge">Step 2: Profile Completion</span>
+            <h1 class="profile-card-title" id="profileCardTitle" data-i18n="profileCardTitle">Complete Your Citizen Profile</h1>
+            <p class="profile-card-subtitle" data-i18n="profileCardSubtitle">
+              Provide only the details required for transparent, rule-based Karnataka scheme matching.
+            </p>
+          </div>
+
+          <div class="form-alert" id="profileStatusAlert" role="alert" hidden></div>
+
+          <form class="profile-form" id="profileForm" novalidate>
+            <!-- Section 1: Common Citizen Details -->
+            <div class="profile-section">
+              <div class="profile-section-header">
+                <h2 class="profile-section-title" data-i18n="profSecBasicTitle">1. Personal &amp; Household Details</h2>
+                <p class="profile-section-desc" data-i18n="profSecBasicDesc">
+                  Core details applicable across all Karnataka welfare categories.
+                </p>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="fullName" class="form-label">
+                    <span data-i18n="profFullName">Full Name</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="fullName"
+                    name="fullName"
+                    class="form-input"
+                    placeholder="Enter your full name"
+                    data-i18n-placeholder="profFullNamePh"
+                    aria-describedby="fullNameError"
+                    required
+                  />
+                  <span class="field-error" id="fullNameError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="dob" class="form-label">
+                    <span data-i18n="profDob">Date of Birth</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="date"
+                    id="dob"
+                    name="dob"
+                    class="form-input"
+                    aria-describedby="dobError"
+                    required
+                  />
+                  <span class="field-error" id="dobError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="gender" class="form-label">
+                    <span data-i18n="profGender">Gender</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="gender" name="gender" class="form-select" aria-describedby="genderError" required>
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="female" data-i18n="profGenderFemale">Female</option>
+                    <option value="male" data-i18n="profGenderMale">Male</option>
+                    <option value="other" data-i18n="profGenderOther">Other / Prefer not to say</option>
+                  </select>
+                  <span class="field-error" id="genderError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="district" class="form-label">
+                    <span data-i18n="profDistrict">District (Karnataka)</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="district" name="district" class="form-select" aria-describedby="districtError" required>
+                    <option value="" data-i18n="profDistrictPh">Select your district</option>
+                    <option value="Bagalkot" data-i18n="distBagalkot">Bagalkot</option>
+                    <option value="Ballari" data-i18n="distBallari">Ballari</option>
+                    <option value="Belagavi" data-i18n="distBelagavi">Belagavi</option>
+                    <option value="Bengaluru Rural" data-i18n="distBengaluruRural">Bengaluru Rural</option>
+                    <option value="Bengaluru Urban" data-i18n="distBengaluruUrban">Bengaluru Urban</option>
+                    <option value="Bidar" data-i18n="distBidar">Bidar</option>
+                    <option value="Chamarajanagar" data-i18n="distChamarajanagar">Chamarajanagar</option>
+                    <option value="Chikkaballapura" data-i18n="distChikkaballapura">Chikkaballapura</option>
+                    <option value="Chikkamagaluru" data-i18n="distChikkamagaluru">Chikkamagaluru</option>
+                    <option value="Chitradurga" data-i18n="distChitradurga">Chitradurga</option>
+                    <option value="Dakshina Kannada" data-i18n="distDakshinaKannada">Dakshina Kannada</option>
+                    <option value="Davanagere" data-i18n="distDavanagere">Davanagere</option>
+                    <option value="Dharwad" data-i18n="distDharwad">Dharwad</option>
+                    <option value="Gadag" data-i18n="distGadag">Gadag</option>
+                    <option value="Hassan" data-i18n="distHassan">Hassan</option>
+                    <option value="Haveri" data-i18n="distHaveri">Haveri</option>
+                    <option value="Kalaburagi" data-i18n="distKalaburagi">Kalaburagi</option>
+                    <option value="Kodagu" data-i18n="distKodagu">Kodagu</option>
+                    <option value="Kolar" data-i18n="distKolar">Kolar</option>
+                    <option value="Koppal" data-i18n="distKoppal">Koppal</option>
+                    <option value="Mandya" data-i18n="distMandya">Mandya</option>
+                    <option value="Mysuru" data-i18n="distMysuru">Mysuru</option>
+                    <option value="Raichur" data-i18n="distRaichur">Raichur</option>
+                    <option value="Ramanagara" data-i18n="distRamanagara">Ramanagara</option>
+                    <option value="Shivamogga" data-i18n="distShivamogga">Shivamogga</option>
+                    <option value="Tumakuru" data-i18n="distTumakuru">Tumakuru</option>
+                    <option value="Udupi" data-i18n="distUdupi">Udupi</option>
+                    <option value="Uttara Kannada" data-i18n="distUttaraKannada">Uttara Kannada</option>
+                    <option value="Vijayanagara" data-i18n="distVijayanagara">Vijayanagara</option>
+                    <option value="Vijayapura" data-i18n="distVijayapura">Vijayapura</option>
+                    <option value="Yadgir" data-i18n="distYadgir">Yadgir</option>
+                  </select>
+                  <span class="field-error" id="districtError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="annualIncome" class="form-label">
+                    <span data-i18n="profIncome">Annual Family Income (INR)</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="annualIncome"
+                    name="annualIncome"
+                    class="form-input"
+                    min="0"
+                    step="1000"
+                    placeholder="e.g. 150000"
+                    data-i18n-placeholder="profIncomePh"
+                    aria-describedby="incomeHint annualIncomeError"
+                    required
+                  />
+                  <span class="field-hint" id="incomeHint" data-i18n="profIncomeHint">Approximate total yearly household income in Rupees.</span>
+                  <span class="field-error" id="annualIncomeError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="mobileNumber" class="form-label">
+                    <span data-i18n="profMobile">Mobile Number</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="tel"
+                    id="mobileNumber"
+                    name="mobileNumber"
+                    class="form-input"
+                    maxlength="10"
+                    inputmode="numeric"
+                    placeholder="10-digit mobile number"
+                    data-i18n-placeholder="profMobilePh"
+                    aria-describedby="mobileNumberError"
+                    required
+                  />
+                  <span class="field-error" id="mobileNumberError" aria-live="polite"></span>
+                </div>
+
+                <!-- Strictly 4 Beneficiary Categories -->
+                <div class="form-group form-group-full">
+                  <span class="form-label">
+                    <span data-i18n="profCategoryLabel">Beneficiary Category</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </span>
+                  <span class="field-hint" data-i18n="profCategoryDesc">Choose the primary category that applies to you:</span>
+                  <div class="category-radio-grid" role="radiogroup" aria-label="Beneficiary Category">
+                    <div class="category-radio-option">
+                      <input type="radio" id="catStudents" name="beneficiaryCategory" value="students" class="category-radio-input" />
+                      <label for="catStudents" class="category-radio-label">
+                        <strong data-i18n="catStudentsTitle">Students</strong>
+                        <span data-i18n="profCatStudentsHint">Scholarships &amp; academic support</span>
+                      </label>
+                    </div>
+                    <div class="category-radio-option">
+                      <input type="radio" id="catWomen" name="beneficiaryCategory" value="women" class="category-radio-input" />
+                      <label for="catWomen" class="category-radio-label">
+                        <strong data-i18n="catWomenTitle">Women</strong>
+                        <span data-i18n="profCatWomenHint">Livelihood &amp; empowerment welfare</span>
+                      </label>
+                    </div>
+                    <div class="category-radio-option">
+                      <input type="radio" id="catPwd" name="beneficiaryCategory" value="pwd" class="category-radio-input" />
+                      <label for="catPwd" class="category-radio-label">
+                        <strong data-i18n="catPwdTitle">Persons with Disabilities</strong>
+                        <span data-i18n="profCatPwdHint">Disability &amp; assistive benefits</span>
+                      </label>
+                    </div>
+                    <div class="category-radio-option">
+                      <input type="radio" id="catSenior" name="beneficiaryCategory" value="senior_citizens" class="category-radio-input" />
+                      <label for="catSenior" class="category-radio-label">
+                        <strong data-i18n="catSeniorTitle">Senior Citizens</strong>
+                        <span data-i18n="profCatSeniorHint">Pension &amp; senior citizen care</span>
+                      </label>
+                    </div>
+                  </div>
+                  <span class="field-error" id="beneficiaryCategoryError" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Social Category Details (Common) -->
+            <div class="profile-section" id="socialCategorySection">
+              <div class="profile-section-header">
+                <h2 class="profile-section-title" data-i18n="profSecSocialTitle">Social Category Details</h2>
+                <p class="profile-section-desc" data-i18n="profSecSocialDesc">
+                  Used to evaluate category-based scholarships, income ceilings, and welfare rules without collecting your specific caste or community name.
+                </p>
+              </div>
+
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="socialCategory" class="form-label">
+                    <span data-i18n="profSocialCategory">Social Category</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="socialCategory" name="socialCategory" class="form-select" aria-describedby="socialCategoryError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="general" data-i18n="profSocialGeneral">General</option>
+                    <option value="sc" data-i18n="profSocialSc">SC</option>
+                    <option value="st" data-i18n="profSocialSt">ST</option>
+                    <option value="obc" data-i18n="profSocialObc">OBC</option>
+                    <option value="ews" data-i18n="profSocialEws">EWS</option>
+                    <option value="other" data-i18n="profSocialOther">Other</option>
+                  </select>
+                  <span class="field-error" id="socialCategoryError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="karnatakaCasteCategory" class="form-label">
+                    <span data-i18n="profKarCasteCategory">Karnataka Caste Category</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="karnatakaCasteCategory" name="karnatakaCasteCategory" class="form-select" aria-describedby="karnatakaCasteCategoryError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="cat_1" data-i18n="profCasteCat1">Category I</option>
+                    <option value="2a" data-i18n="profCaste2A">2A</option>
+                    <option value="2b" data-i18n="profCaste2B">2B</option>
+                    <option value="3a" data-i18n="profCaste3A">3A</option>
+                    <option value="3b" data-i18n="profCaste3B">3B</option>
+                    <option value="not_applicable" data-i18n="profCasteNA">Not Applicable</option>
+                  </select>
+                  <span class="field-error" id="karnatakaCasteCategoryError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="casteCertificateStatus" class="form-label">
+                    <span data-i18n="profCasteCertStatus">Caste Certificate Status</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="casteCertificateStatus" name="casteCertificateStatus" class="form-select" aria-describedby="casteCertificateStatusError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="available" data-i18n="profCasteCertAvail">Available</option>
+                    <option value="pending" data-i18n="profCasteCertPending">Applied / Pending</option>
+                    <option value="not_available" data-i18n="profCasteCertNone">Not Available</option>
+                  </select>
+                  <span class="field-error" id="casteCertificateStatusError" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Prompt shown before a category is selected -->
+            <div class="profile-category-placeholder" id="categoryPlaceholder" data-i18n="profChooseCategoryPrompt">
+              Select one of the 4 beneficiary categories above to display category-specific profile fields.
+            </div>
+
+            <!-- Category Section 1: Students -->
+            <div class="profile-section profile-section-category" id="section-students" data-category-section="students" hidden>
+              <div class="profile-section-header">
+                <h2 class="profile-section-title" data-i18n="profSecStudentsTitle">2. Student Academic &amp; Scholarship Details</h2>
+                <p class="profile-section-desc" data-i18n="profSecStudentsDesc">
+                  Used to match post-matric, pre-matric, hostel, and tuition assistance rules.
+                </p>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="educationLevel" class="form-label">
+                    <span data-i18n="profEduLevel">Education Level</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="educationLevel" name="educationLevel" class="form-select" aria-describedby="educationLevelError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="pre_matric" data-i18n="profEduPreMatric">Pre-Matric (Class 1–10)</option>
+                    <option value="post_matric" data-i18n="profEduPostMatric">Post-Matric / PU (Class 11–12)</option>
+                    <option value="undergraduate" data-i18n="profEduUg">Undergraduate (Degree)</option>
+                    <option value="postgraduate" data-i18n="profEduPg">Postgraduate</option>
+                    <option value="diploma" data-i18n="profEduDiploma">Diploma / ITI / Polytechnic</option>
+                    <option value="professional" data-i18n="profEduProf">Professional / Technical (Engg, Med, Law)</option>
+                  </select>
+                  <span class="field-error" id="educationLevelError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="institutionType" class="form-label">
+                    <span data-i18n="profInstType">Institution Type</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="institutionType" name="institutionType" class="form-select" aria-describedby="institutionTypeError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="government" data-i18n="profInstGov">Government Institution</option>
+                    <option value="aided" data-i18n="profInstAided">Government-Aided Institution</option>
+                    <option value="private" data-i18n="profInstPrivate">Private Recognized Institution</option>
+                  </select>
+                  <span class="field-error" id="institutionTypeError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="course" class="form-label">
+                    <span data-i18n="profCourse">Course / Stream</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="course"
+                    name="course"
+                    class="form-input"
+                    placeholder="e.g. B.E. CSE, B.Sc., PUC Science"
+                    data-i18n-placeholder="profCoursePh"
+                    aria-describedby="courseError"
+                  />
+                  <span class="field-error" id="courseError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="yearOfStudy" class="form-label">
+                    <span data-i18n="profYearStudy">Year of Study</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="yearOfStudy" name="yearOfStudy" class="form-select" aria-describedby="yearOfStudyError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="1" data-i18n="profYear1">1st Year</option>
+                    <option value="2" data-i18n="profYear2">2nd Year</option>
+                    <option value="3" data-i18n="profYear3">3rd Year</option>
+                    <option value="4" data-i18n="profYear4">4th Year</option>
+                    <option value="final" data-i18n="profYearFinal">Final Year / Other</option>
+                  </select>
+                  <span class="field-error" id="yearOfStudyError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="hostelResident" class="form-label">
+                    <span data-i18n="profHostel">Staying in Government / Recognized Hostel?</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="hostelResident" name="hostelResident" class="form-select" aria-describedby="hostelResidentError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="yes" data-i18n="profYes">Yes</option>
+                    <option value="no" data-i18n="profNo">No</option>
+                  </select>
+                  <span class="field-error" id="hostelResidentError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="receivingOtherScholarship" class="form-label">
+                    <span data-i18n="profOtherSchol">Currently Receiving Another Government Scholarship?</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="receivingOtherScholarship" name="receivingOtherScholarship" class="form-select" aria-describedby="receivingOtherScholarshipError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="yes" data-i18n="profYes">Yes</option>
+                    <option value="no" data-i18n="profNo">No</option>
+                  </select>
+                  <span class="field-error" id="receivingOtherScholarshipError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="previousMarks" class="form-label" data-i18n="profPrevMarks">
+                    Previous Exam Percentage (%) (Optional)
+                  </label>
+                  <input
+                    type="number"
+                    id="previousMarks"
+                    name="previousMarks"
+                    class="form-input"
+                    min="0"
+                    max="100"
+                    step="0.1"
+                    placeholder="e.g. 78"
+                    data-i18n-placeholder="profPrevMarksPh"
+                    aria-describedby="previousMarksError"
+                  />
+                  <span class="field-error" id="previousMarksError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="studentHasDisability" class="form-label">
+                    <span data-i18n="profStuHasDisability">Do You Have a Benchmark Disability?</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="studentHasDisability" name="studentHasDisability" class="form-select" aria-describedby="studentHasDisabilityHint studentHasDisabilityError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="yes" data-i18n="profYes">Yes</option>
+                    <option value="no" data-i18n="profNo">No</option>
+                  </select>
+                  <span class="field-hint" id="studentHasDisabilityHint" data-i18n="profStuHasDisabilityHint">
+                    Used to check Central &amp; State Disability Scholarship schemes for students.
+                  </span>
+                  <span class="field-error" id="studentHasDisabilityError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group" id="studentDisabilityPercentGroup" hidden>
+                  <label for="studentDisabilityPercentage" class="form-label">
+                    <span data-i18n="profPwdPercent">Disability Percentage (%)</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="studentDisabilityPercentage"
+                    name="studentDisabilityPercentage"
+                    class="form-input"
+                    min="1"
+                    max="100"
+                    placeholder="e.g. 45"
+                    data-i18n-placeholder="profPwdPercentPh"
+                    aria-describedby="studentDisabilityPercentageError"
+                  />
+                  <span class="field-error" id="studentDisabilityPercentageError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group" id="studentDisabilityCertGroup" hidden>
+                  <label for="studentDisabilityCert" class="form-label">
+                    <span data-i18n="profPwdCertStatus">Disability Certificate / UDID Status</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="studentDisabilityCert" name="studentDisabilityCert" class="form-select" aria-describedby="studentDisabilityCertError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="udid_verified" data-i18n="profCertUdid">Verified UDID Card Available</option>
+                    <option value="state_certificate" data-i18n="profCertState">State Disability Certificate Available</option>
+                    <option value="pending" data-i18n="profCertPending">Applied / Verification Pending</option>
+                    <option value="none" data-i18n="profCertNone">Not Yet Applied</option>
+                  </select>
+                  <span class="field-error" id="studentDisabilityCertError" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category Section 2: Women -->
+            <div class="profile-section profile-section-category" id="section-women" data-category-section="women" hidden>
+              <div class="profile-section-header">
+                <h2 class="profile-section-title" data-i18n="profSecWomenTitle">2. Women Employment &amp; Welfare Details</h2>
+                <p class="profile-section-desc" data-i18n="profSecWomenDesc">
+                  Used to match women empowerment, self-employment, and household support schemes.
+                </p>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="employmentStatus" class="form-label">
+                    <span data-i18n="profEmpStatus">Employment Status</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="employmentStatus" name="employmentStatus" class="form-select" aria-describedby="employmentStatusError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="unemployed" data-i18n="profEmpUnemployed">Unemployed</option>
+                    <option value="self_employed" data-i18n="profEmpSelf">Self-Employed / Micro-Enterprise</option>
+                    <option value="salaried" data-i18n="profEmpSalaried">Salaried (Private / Formal)</option>
+                    <option value="homemaker" data-i18n="profEmpHomemaker">Homemaker</option>
+                    <option value="informal" data-i18n="profEmpInformal">Daily Wage / Informal Worker</option>
+                  </select>
+                  <span class="field-error" id="employmentStatusError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="occupation" class="form-label">
+                    <span data-i18n="profOccupation">Occupation / Primary Activity</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="text"
+                    id="occupation"
+                    name="occupation"
+                    class="form-input"
+                    placeholder="e.g. Tailoring, Retail Shop, Homemaker"
+                    data-i18n-placeholder="profOccupationPh"
+                    aria-describedby="occupationError"
+                  />
+                  <span class="field-error" id="occupationError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="maritalStatus" class="form-label">
+                    <span data-i18n="profMaritalStatus">Marital Status</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="maritalStatus" name="maritalStatus" class="form-select" aria-describedby="maritalStatusError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="single" data-i18n="profMaritalSingle">Single</option>
+                    <option value="married" data-i18n="profMaritalMarried">Married</option>
+                    <option value="widowed" data-i18n="profMaritalWidowed">Widowed</option>
+                    <option value="separated" data-i18n="profMaritalSeparated">Divorced / Separated</option>
+                  </select>
+                  <span class="field-error" id="maritalStatusError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="isHouseholdHead" class="form-label">
+                    <span data-i18n="profHouseholdHead">Are You the Head of the Household?</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="isHouseholdHead" name="isHouseholdHead" class="form-select" aria-describedby="isHouseholdHeadError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="yes" data-i18n="profYes">Yes</option>
+                    <option value="no" data-i18n="profNo">No</option>
+                  </select>
+                  <span class="field-error" id="isHouseholdHeadError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="skillTrainingInterest" class="form-label">
+                    <span data-i18n="profSkillInterest">Interested in Skill Training / Livelihood Support?</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="skillTrainingInterest" name="skillTrainingInterest" class="form-select" aria-describedby="skillTrainingInterestError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="yes" data-i18n="profYes">Yes</option>
+                    <option value="no" data-i18n="profNo">No</option>
+                  </select>
+                  <span class="field-error" id="skillTrainingInterestError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="womenBplCardHolder" class="form-label">
+                    <span data-i18n="profBplCard">Do You Hold a BPL / Antyodaya Ration Card?</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="womenBplCardHolder" name="womenBplCardHolder" class="form-select" aria-describedby="womenBplCardHolderError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="yes" data-i18n="profYes">Yes</option>
+                    <option value="no" data-i18n="profNo">No</option>
+                  </select>
+                  <span class="field-error" id="womenBplCardHolderError" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category Section 3: Persons with Disabilities -->
+            <div class="profile-section profile-section-category" id="section-pwd" data-category-section="pwd" hidden>
+              <div class="profile-section-header">
+                <h2 class="profile-section-title" data-i18n="profSecPwdTitle">2. Disability &amp; Assistance Details</h2>
+                <p class="profile-section-desc" data-i18n="profSecPwdDesc">
+                  Used to match disability allowance, assistive devices, and accessibility schemes.
+                </p>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="disabilityPercentage" class="form-label">
+                    <span data-i18n="profPwdPercent">Disability Percentage (%)</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="disabilityPercentage"
+                    name="disabilityPercentage"
+                    class="form-input"
+                    min="1"
+                    max="100"
+                    placeholder="e.g. 45"
+                    data-i18n-placeholder="profPwdPercentPh"
+                    aria-describedby="pwdPercentHint disabilityPercentageError"
+                  />
+                  <span class="field-hint" id="pwdPercentHint" data-i18n="profPwdPercentHint">
+                    Enter percentage from 1 to 100 (many schemes check 40%+ benchmark).
+                  </span>
+                  <span class="field-error" id="disabilityPercentageError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="certificateStatus" class="form-label">
+                    <span data-i18n="profPwdCertStatus">Disability Certificate / UDID Status</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="certificateStatus" name="certificateStatus" class="form-select" aria-describedby="certificateStatusError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="udid_verified" data-i18n="profCertUdid">Verified UDID Card Available</option>
+                    <option value="state_certificate" data-i18n="profCertState">State Disability Certificate Available</option>
+                    <option value="pending" data-i18n="profCertPending">Applied / Verification Pending</option>
+                    <option value="none" data-i18n="profCertNone">Not Yet Applied</option>
+                  </select>
+                  <span class="field-error" id="certificateStatusError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="disabilityType" class="form-label">
+                    <span data-i18n="profPwdType">Disability Category</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="disabilityType" name="disabilityType" class="form-select" aria-describedby="disabilityTypeError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="locomotor" data-i18n="profPwdLocomotor">Locomotor Disability</option>
+                    <option value="visual" data-i18n="profPwdVisual">Visual Impairment</option>
+                    <option value="hearing" data-i18n="profPwdHearing">Hearing Impairment</option>
+                    <option value="speech" data-i18n="profPwdSpeech">Speech / Language Disability</option>
+                    <option value="intellectual" data-i18n="profPwdIntellectual">Intellectual / Developmental</option>
+                    <option value="multiple" data-i18n="profPwdMultiple">Multiple / Other</option>
+                  </select>
+                  <span class="field-error" id="disabilityTypeError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="assistanceRequirement" class="form-label">
+                    <span data-i18n="profPwdAssist">Primary Assistance Requirement</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="assistanceRequirement" name="assistanceRequirement" class="form-select" aria-describedby="assistanceRequirementError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="monthly_pension" data-i18n="profAssistPension">Monthly Disability Pension / Allowance</option>
+                    <option value="assistive_device" data-i18n="profAssistDevice">Assistive Devices / Mobility Aid</option>
+                    <option value="education_skill" data-i18n="profAssistEdu">Education / Skill Support</option>
+                    <option value="healthcare" data-i18n="profAssistHealth">Healthcare &amp; Rehabilitation</option>
+                  </select>
+                  <span class="field-error" id="assistanceRequirementError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="pwdBplCardHolder" class="form-label">
+                    <span data-i18n="profBplCard">Do You Hold a BPL / Antyodaya Ration Card?</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="pwdBplCardHolder" name="pwdBplCardHolder" class="form-select" aria-describedby="pwdBplCardHolderError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="yes" data-i18n="profYes">Yes</option>
+                    <option value="no" data-i18n="profNo">No</option>
+                  </select>
+                  <span class="field-error" id="pwdBplCardHolderError" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Category Section 4: Senior Citizens -->
+            <div class="profile-section profile-section-category" id="section-senior_citizens" data-category-section="senior_citizens" hidden>
+              <div class="profile-section-header">
+                <h2 class="profile-section-title" data-i18n="profSecSeniorTitle">2. Senior Citizen Age &amp; Pension Details</h2>
+                <p class="profile-section-desc" data-i18n="profSecSeniorDesc">
+                  Used to match old-age pension, healthcare, and senior welfare services.
+                </p>
+              </div>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="seniorAge" class="form-label">
+                    <span data-i18n="profSeniorAge">Age (in Years)</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <input
+                    type="number"
+                    id="seniorAge"
+                    name="seniorAge"
+                    class="form-input"
+                    min="60"
+                    max="120"
+                    placeholder="60 or above"
+                    data-i18n-placeholder="profSeniorAgePh"
+                    aria-describedby="seniorAgeHint seniorAgeError"
+                  />
+                  <span class="field-hint" id="seniorAgeHint" data-i18n="profSeniorAgeHint">
+                    Auto-filled from Date of Birth when available.
+                  </span>
+                  <span class="field-error" id="seniorAgeError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="pensionStatus" class="form-label">
+                    <span data-i18n="profPensionStatus">Current Pension Status</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="pensionStatus" name="pensionStatus" class="form-select" aria-describedby="pensionStatusError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="none" data-i18n="profPenNone">Not Receiving Any Pension</option>
+                    <option value="state_pension" data-i18n="profPenState">Receiving State Social Security Pension</option>
+                    <option value="employer_pension" data-i18n="profPenEmployer">Receiving Employer / Private Pension</option>
+                    <option value="pending" data-i18n="profPenPending">Pension Application Pending</option>
+                  </select>
+                  <span class="field-error" id="pensionStatusError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="bplCardHolder" class="form-label">
+                    <span data-i18n="profBplCard">Do You Hold a BPL / Antyodaya Ration Card?</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="bplCardHolder" name="bplCardHolder" class="form-select" aria-describedby="bplCardHolderError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="yes" data-i18n="profYes">Yes</option>
+                    <option value="no" data-i18n="profNo">No</option>
+                  </select>
+                  <span class="field-error" id="bplCardHolderError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="livingArrangement" class="form-label">
+                    <span data-i18n="profLivingArr">Living Arrangement</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="livingArrangement" name="livingArrangement" class="form-select" aria-describedby="livingArrangementError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="with_family" data-i18n="profLivingFamily">Living with Family</option>
+                    <option value="alone" data-i18n="profLivingAlone">Living Alone</option>
+                    <option value="care_home" data-i18n="profLivingCare">Senior Care / Assisted Home</option>
+                  </select>
+                  <span class="field-error" id="livingArrangementError" aria-live="polite"></span>
+                </div>
+
+                <div class="form-group">
+                  <label for="healthcareSupportNeeded" class="form-label">
+                    <span data-i18n="profSeniorHealth">Require Regular Healthcare / Geriatric Support?</span> <span class="required-mark" aria-hidden="true">*</span>
+                  </label>
+                  <select id="healthcareSupportNeeded" name="healthcareSupportNeeded" class="form-select" aria-describedby="healthcareSupportNeededError">
+                    <option value="" data-i18n="profSelectPlaceholder">Select an option</option>
+                    <option value="yes" data-i18n="profYes">Yes</option>
+                    <option value="no" data-i18n="profNo">No</option>
+                  </select>
+                  <span class="field-error" id="healthcareSupportNeededError" aria-live="polite"></span>
+                </div>
+              </div>
+            </div>
+
+            <div class="profile-actions">
+              <button type="button" id="resetProfileBtn" class="btn btn-outline" data-i18n="profResetBtn">Clear Form</button>
+              <div class="profile-actions-right">
+                <button type="submit" class="btn btn-primary" data-i18n="profSaveBtn">Save Profile</button>
+              </div>
+            </div>
+          </form>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span data-i18n="footerBottomLeft">JANSETU — Connecting People with Government Benefits.</span>
+        <span data-i18n="footerDisclaimer">This portal provides informational assistance only and does not guarantee scheme sanction or government approval.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/profile.js"></script>
+</body>
+</html>

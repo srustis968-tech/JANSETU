@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitleDashboard">Citizen Dashboard — JANSETU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skipToContent">Skip to main content</a>
+
+  <!-- Top Utility Strip -->
+  <div class="gov-strip">
+    <div class="container gov-strip-inner">
+      <div class="gov-strip-note">
+        <span class="gov-strip-dot" aria-hidden="true"></span>
+        <span data-i18n="topNotice">Karnataka Government Schemes Information &amp; Alert System</span>
+      </div>
+      <div class="gov-strip-actions">
+        <div class="lang-switcher" role="group" aria-label="Language switcher" data-i18n-aria-label="ariaLangSwitcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-btn" data-lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="../index.html" class="brand-link" aria-label="JANSETU Home">
+        <div class="brand-logo-wrap">
+          <img
+            src="../assets/images/jansetu-logo.jpg"
+            alt="JANSETU Official Logo"
+            class="brand-logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+          />
+          <span class="brand-logo-fallback">JANSETU</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">JANSETU</span>
+          <span class="brand-tagline" data-i18n="tagline">Connecting People with Government Benefits.</span>
+        </div>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="navMenu"
+        aria-label="Toggle navigation menu"
+        data-i18n-aria-label="ariaToggleNav"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link" data-i18n="navHome">Home</a></li>
+          <li><a href="dashboard.html" class="nav-link" aria-current="page" data-i18n="navDashboard">Dashboard</a></li>
+          <li><a href="profile.html" class="nav-link" data-i18n="navProfile">Profile</a></li>
+          <li><a href="../index.html#schemes" class="nav-link" data-i18n="navSchemes">Search Schemes</a></li>
+        </ul>
+        <div class="nav-auth">
+          <a href="profile.html" class="btn btn-primary btn-sm" data-i18n="dashBtnEditProfile">Update Profile</a>
+          <a href="login.html" class="btn btn-outline btn-sm" data-i18n="btnLogin">Login</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="dash-main">
+    <div class="container">
+      <!-- Welcome Banner -->
+      <section class="dash-welcome" aria-labelledby="dashWelcomeTitle">
+        <div>
+          <span class="dash-welcome-eyebrow" data-i18n="dashEyebrow">Citizen Benefit Workspace</span>
+          <h1 class="dash-welcome-title" id="dashWelcomeTitle" data-i18n="dashWelcomeGuest">Welcome to Your JANSETU Dashboard</h1>
+          <p class="dash-welcome-subtitle" id="dashWelcomeSubtitle" data-i18n="dashWelcomeSubGuest">
+            Complete your citizen profile to see personalized rule-based eligibility previews across Karnataka schemes.
+          </p>
+        </div>
+        <div class="dash-welcome-actions">
+          <a href="profile.html" class="btn btn-primary" id="dashProfileCta" data-i18n="dashBtnCompleteProfile">Complete Profile</a>
+          <a href="../index.html" class="btn btn-outline-inverse" data-i18n="dashBtnBrowseHome">Browse Homepage</a>
+        </div>
+      </section>
+
+      <!-- Overview Summary Cards -->
+      <section class="dash-summary-grid" aria-label="Dashboard overview">
+        <article class="dash-stat-card is-green">
+          <span class="dash-stat-label" data-i18n="dashStatCompletion">Profile Completion</span>
+          <strong class="dash-stat-value" id="dashCompletionValue">0%</strong>
+          <div class="dash-mini-progress" aria-hidden="true">
+            <div class="dash-mini-progress-fill" id="dashCompletionFill"></div>
+          </div>
+          <p class="dash-stat-note" id="dashCompletionNote" data-i18n="dashStatIncompleteNote">
+            Complete profile for accurate matching
+          </p>
+        </article>
+
+        <article class="dash-stat-card">
+          <span class="dash-stat-label" data-i18n="dashStatCategory">Beneficiary Category</span>
+          <strong class="dash-stat-value" id="dashCategoryValue" style="font-size: 1.15rem;" data-i18n="dashStatCategoryNone">Not Selected</strong>
+          <p class="dash-stat-note" id="dashDistrictNote" data-i18n="dashStatDistrictInitial">District: Not set</p>
+        </article>
+
+        <article class="dash-stat-card is-green">
+          <span class="dash-stat-label" data-i18n="dashStatMatchesLive">Potential Matches</span>
+          <strong class="dash-stat-value" id="dashMatchesValue">0</strong>
+          <p class="dash-stat-note" id="dashMatchesNote" data-i18n="dashStatMatchesLiveNote">Based on your saved profile</p>
+        </article>
+
+        <article class="dash-stat-card is-amber">
+          <span class="dash-stat-label" data-i18n="dashStatDeadlinesLive">Upcoming Deadlines</span>
+          <strong class="dash-stat-value" id="dashAlertsValue">0</strong>
+          <p class="dash-stat-note" data-i18n="dashStatDeadlinesLiveNote">Published scheme closing dates</p>
+        </article>
+      </section>
+
+      <!-- Main Two-Column Grid -->
+      <div class="dash-content-grid">
+        <!-- Recommended Schemes Column -->
+        <section class="dash-panel" aria-labelledby="dashRecTitle">
+          <div class="dash-panel-header">
+            <h2 class="dash-panel-title" id="dashRecTitle" data-i18n="dashLiveRecTitle">Recommended Government Schemes</h2>
+            <span class="badge badge-official" data-i18n="dashVerifiedDataset">Verified Dataset</span>
+          </div>
+
+          <div class="dash-filter-tabs" role="group" aria-label="Filter recommended schemes by eligibility status">
+            <button type="button" class="dash-tab active" data-status-filter="potential_match" data-i18n="eligMatchBadge">Potential Match</button>
+            <button type="button" class="dash-tab" data-status-filter="needs_verification" data-i18n="eligVerifyBadge">Needs Verification</button>
+            <button type="button" class="dash-tab" data-status-filter="all" data-i18n="dashFilterAll">All</button>
+          </div>
+
+          <div class="dash-schemes-list" id="dashSchemesList" aria-live="polite"></div>
+
+          <div class="dash-disclaimer-note" data-i18n="dashLiveDisclaimer">
+            Disclaimer: Rule-based recommendations are informational only and never guarantee government approval. Always verify details on the official portal.
+          </div>
+        </section>
+
+        <!-- Notifications & Upcoming Deadlines Column -->
+        <div>
+          <section class="dash-panel" aria-labelledby="dashNotifTitle">
+            <div class="dash-panel-header">
+              <h2 class="dash-panel-title" id="dashNotifTitle" data-i18n="dashNotifTitle">Latest Notifications</h2>
+              <button type="button" class="btn btn-outline btn-sm" id="markAllReadBtn" data-i18n="dashMarkAllRead">
+                Mark All Read
+              </button>
+            </div>
+            <div class="dash-feed-list" id="dashNotificationsList"></div>
+          </section>
+
+          <section class="dash-panel" aria-labelledby="dashDeadlinesTitle">
+            <div class="dash-panel-header">
+              <h2 class="dash-panel-title" id="dashDeadlinesTitle" data-i18n="dashDeadlinesTitle">Upcoming Deadlines</h2>
+            </div>
+            <div class="dash-feed-list" id="dashDeadlinesList"></div>
+          </section>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span data-i18n="footerBottomLeft">JANSETU — Connecting People with Government Benefits.</span>
+        <span data-i18n="footerDisclaimer">This portal provides informational assistance only and does not guarantee scheme sanction or government approval.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick Scheme Preview Modal (Full Scheme Details page is Step 4) -->
+  <div class="modal-backdrop" id="portalModal" hidden role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <div>
+          <span class="badge badge-sample" id="modalBadge" data-i18n="modalSampleTag">SAMPLE DATA</span>
+          <h2 class="modal-title" id="modalTitle" data-i18n="modalTitleSchemeDetails">Scheme Details</h2>
+        </div>
+        <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Close modal" data-i18n-aria-label="ariaCloseModal">&times;</button>
+      </div>
+      <div class="modal-body" id="modalBody"></div>
+    </div>
+  </div>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/schemes-kn.js"></script>
+  <script src="../js/dashboard.js"></script>
+</body>
+</html>

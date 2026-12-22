@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitleLogin">Citizen Login — JANSETU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/auth.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skipToContent">Skip to main content</a>
+
+  <!-- Top Utility Strip -->
+  <div class="gov-strip">
+    <div class="container gov-strip-inner">
+      <div class="gov-strip-note">
+        <span class="gov-strip-dot" aria-hidden="true"></span>
+        <span data-i18n="topNotice">Karnataka Government Schemes Information &amp; Alert System</span>
+      </div>
+      <div class="gov-strip-actions">
+        <div class="lang-switcher" role="group" aria-label="Language switcher" data-i18n-aria-label="ariaLangSwitcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-btn" data-lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="../index.html" class="brand-link" aria-label="JANSETU Home">
+        <div class="brand-logo-wrap">
+          <img
+            src="../assets/images/jansetu-logo.jpg"
+            alt="JANSETU Official Logo"
+            class="brand-logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+          />
+          <span class="brand-logo-fallback">JANSETU</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">JANSETU</span>
+          <span class="brand-tagline" data-i18n="tagline">Connecting People with Government Benefits.</span>
+        </div>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="navMenu"
+        aria-label="Toggle navigation menu"
+        data-i18n-aria-label="ariaToggleNav"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link" data-i18n="navHome">Home</a></li>
+          <li><a href="../index.html#categories" class="nav-link" data-i18n="navCategories">Categories</a></li>
+          <li><a href="../index.html#schemes" class="nav-link" data-i18n="navSchemes">Search Schemes</a></li>
+        </ul>
+        <div class="nav-auth">
+          <a href="login.html" class="btn btn-navy btn-sm" aria-current="page" data-i18n="btnLogin">Login</a>
+          <a href="register.html" class="btn btn-primary btn-sm" data-i18n="btnRegister">Register</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="auth-main">
+    <div class="container">
+      <div class="auth-breadcrumb">
+        <a href="../index.html" class="auth-back-link">&larr; <span data-i18n="backToHome">Back to Homepage</span></a>
+      </div>
+
+      <div class="auth-shell">
+        <section class="auth-card" aria-labelledby="loginCardTitle">
+          <div class="auth-card-header">
+            <span class="badge badge-category" data-i18n="authFirebaseBadge">Firebase Authentication</span>
+            <h1 class="auth-card-title" id="loginCardTitle" data-i18n="loginCardTitle">Citizen Login</h1>
+            <p class="auth-card-subtitle" data-i18n="loginCardSubtitle">Enter your registered email and password to continue.</p>
+          </div>
+
+          <div class="form-alert" id="formStatusAlert" role="alert" hidden></div>
+
+          <form class="auth-form" id="loginForm" data-auth-form="login" novalidate>
+            <div class="form-group">
+              <label for="email" class="form-label">
+                <span data-i18n="authLabelEmail">Email Address</span> <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                class="form-input"
+                autocomplete="email"
+                placeholder="name@example.com"
+                data-i18n-placeholder="authPlaceholderEmail"
+                aria-describedby="emailError"
+                required
+              />
+              <span class="field-error" id="emailError" aria-live="polite"></span>
+            </div>
+
+            <div class="form-group">
+              <label for="password" class="form-label">
+                <span data-i18n="authLabelPassword">Password</span> <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <div class="input-wrap">
+                <input
+                  type="password"
+                  id="password"
+                  name="password"
+                  class="form-input has-toggle"
+                  autocomplete="current-password"
+                  placeholder="Enter your password"
+                  data-i18n-placeholder="authPlaceholderPassword"
+                  aria-describedby="passwordError"
+                  required
+                />
+                <button type="button" class="password-toggle" data-toggle-target="password" aria-pressed="false" data-i18n="authShowPassword">
+                  Show
+                </button>
+              </div>
+              <span class="field-error" id="passwordError" aria-live="polite"></span>
+            </div>
+
+            <button type="submit" class="btn btn-primary auth-submit-btn" data-i18n="loginSubmitBtn">Sign In</button>
+          </form>
+
+          <div class="auth-footer-links">
+            <div>
+              <span data-i18n="loginNoAccount">New to JANSETU?</span>
+              <a href="register.html" data-i18n="loginGoRegister">Create a citizen account</a>
+            </div>
+          </div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span data-i18n="footerBottomLeft">JANSETU — Connecting People with Government Benefits.</span>
+        <span data-i18n="footerDisclaimer">This portal provides informational assistance only and does not guarantee scheme sanction or government approval.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/auth.js"></script>
+</body>
+</html>

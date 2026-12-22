@@ -1,0 +1,350 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitleHome">JANSETU — Connecting People with Government Benefits</title>
+  <meta
+    name="description"
+    content="JANSETU is a Karnataka Government Schemes and Benefits Information and Alert System for Students, Women, Persons with Disabilities, and Senior Citizens."
+  />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="css/variables.css" />
+  <link rel="stylesheet" href="css/base.css" />
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skipToContent">Skip to main content</a>
+
+  <!-- Top Utility Strip -->
+  <div class="gov-strip">
+    <div class="container gov-strip-inner">
+      <div class="gov-strip-note">
+        <span class="gov-strip-dot" aria-hidden="true"></span>
+        <span data-i18n="topNotice">Karnataka Government Schemes Information &amp; Alert System</span>
+      </div>
+      <div class="gov-strip-actions">
+        <div class="lang-switcher" role="group" aria-label="Language switcher" data-i18n-aria-label="ariaLangSwitcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-btn" data-lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Primary Navigation Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="#home" class="brand-link" aria-label="JANSETU Home">
+        <div class="brand-logo-wrap">
+          <img
+            src="assets/images/jansetu-logo.jpg"
+            alt="JANSETU Official Logo"
+            class="brand-logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+          />
+          <span class="brand-logo-fallback">JANSETU</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">JANSETU</span>
+          <span class="brand-tagline" data-i18n="tagline">Connecting People with Government Benefits.</span>
+        </div>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="navMenu"
+        aria-label="Toggle navigation menu"
+        data-i18n-aria-label="ariaToggleNav"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="#home" class="nav-link" data-i18n="navHome">Home</a></li>
+          <li><a href="#categories" class="nav-link" data-i18n="navCategories">Categories</a></li>
+          <li><a href="#schemes" class="nav-link" data-i18n="homeSchemesNav">Featured Schemes</a></li>
+          <li><a href="#eligibility" class="nav-link" data-i18n="navEligibility">Eligibility</a></li>
+        </ul>
+        <div class="nav-auth">
+          <button type="button" class="btn btn-outline btn-sm" data-auth-action="login" data-i18n="btnLogin">Login</button>
+          <button type="button" class="btn btn-primary btn-sm" data-auth-action="register" data-i18n="btnRegister">Register</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+      <div class="hero-bg-slideshow" aria-hidden="true">
+        <div class="hero-bg-slide is-active" style="background-image: url('assets/images/hero-students.jpg');"></div>
+        <div class="hero-bg-slide" style="background-image: url('assets/images/hero-women.jpg');"></div>
+        <div class="hero-bg-slide" style="background-image: url('assets/images/hero-pwd.jpg');"></div>
+        <div class="hero-bg-slide" style="background-image: url('assets/images/hero-seniors.jpg');"></div>
+        <div class="hero-bg-overlay"></div>
+      </div>
+
+      <div class="container hero-inner">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span data-i18n="heroBadge">Karnataka Citizen Benefit Discovery Portal</span>
+          </div>
+          <h1 class="hero-title" data-i18n="heroTitle">Discover Relevant Government Schemes Based on Your Profile</h1>
+          <p class="hero-desc" data-i18n="heroDesc">
+            JANSETU helps Students, Women, Persons with Disabilities, and Senior Citizens across Karnataka find welfare schemes, review required documents, and track application deadlines using transparent rule-based matching.
+          </p>
+          <div class="hero-actions">
+            <a href="#schemes" class="btn btn-primary" data-i18n="heroCtaSearch">Explore Schemes</a>
+            <button type="button" class="btn btn-outline-inverse" data-auth-action="register" data-i18n="heroCtaRegister">
+              Create Citizen Profile
+            </button>
+          </div>
+          <div class="hero-slide-dots" role="group" aria-label="Hero background slides">
+            <button type="button" class="hero-dot is-active" data-slide-index="0" aria-label="Students slide" data-i18n-aria-label="ariaSlideStudents"></button>
+            <button type="button" class="hero-dot" data-slide-index="1" aria-label="Women slide" data-i18n-aria-label="ariaSlideWomen"></button>
+            <button type="button" class="hero-dot" data-slide-index="2" aria-label="Persons with Disabilities slide" data-i18n-aria-label="ariaSlidePwd"></button>
+            <button type="button" class="hero-dot" data-slide-index="3" aria-label="Senior Citizens slide" data-i18n-aria-label="ariaSlideSeniors"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Four Beneficiary Categories Section -->
+    <section class="section" id="categories">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow" data-i18n="catEyebrow">Beneficiary Categories</span>
+            <h2 class="section-title" data-i18n="catTitle">Explore Schemes by Beneficiary Group</h2>
+            <p class="section-subtitle" data-i18n="homeCatSubtitle">
+              Explore dedicated profile criteria used across the four beneficiary groups for rule-based matching.
+            </p>
+          </div>
+        </div>
+
+        <div class="category-grid">
+          <!-- 1. Students -->
+          <article class="category-card" data-category-card="students">
+            <div>
+              <div class="category-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <path d="M22 10v6M2 10l10-5 10 5-10 5z"></path>
+                  <path d="M6 12v5c3 3 9 3 12 0v-5"></path>
+                </svg>
+              </div>
+              <h3 class="category-title" data-i18n="catStudentsTitle">Students</h3>
+              <p class="category-desc" data-i18n="catStudentsDesc">Scholarships, hostel support, and academic assistance programs.</p>
+              <ul class="category-fields">
+                <li data-i18n="catStudentsF1">Education Level</li>
+                <li data-i18n="catStudentsF2">Family Income</li>
+                <li data-i18n="catStudentsF3">Institution Type</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm category-select-btn" data-select-category="students" data-i18n="homeCatAction">
+              View Featured Scheme
+            </button>
+          </article>
+
+          <!-- 2. Women -->
+          <article class="category-card" data-category-card="women">
+            <div>
+              <div class="category-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="8" r="5"></circle>
+                  <path d="M12 13v8M9 18h6"></path>
+                </svg>
+              </div>
+              <h3 class="category-title" data-i18n="catWomenTitle">Women</h3>
+              <p class="category-desc" data-i18n="catWomenDesc">Empowerment, livelihood, skill development, and welfare support.</p>
+              <ul class="category-fields">
+                <li data-i18n="catWomenF1">Age &amp; Marital Status</li>
+                <li data-i18n="catWomenF2">Income Bracket</li>
+                <li data-i18n="catWomenF3">Employment Status</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm category-select-btn" data-select-category="women" data-i18n="homeCatAction">
+              View Featured Scheme
+            </button>
+          </article>
+
+          <!-- 3. Persons with Disabilities -->
+          <article class="category-card" data-category-card="pwd">
+            <div>
+              <div class="category-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="4" r="2"></circle>
+                  <path d="M10 10h4l2 5h3"></path>
+                  <path d="M10 10l-1 6a4 4 0 1 0 5.5 3.5"></path>
+                </svg>
+              </div>
+              <h3 class="category-title" data-i18n="catPwdTitle">Persons with Disabilities</h3>
+              <p class="category-desc" data-i18n="catPwdDesc">Disability pensions, assistive devices, and accessibility benefits.</p>
+              <ul class="category-fields">
+                <li data-i18n="catPwdF1">UDID / Certificate %</li>
+                <li data-i18n="catPwdF2">Disability Type</li>
+                <li data-i18n="catPwdF3">Annual Income</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm category-select-btn" data-select-category="pwd" data-i18n="homeCatAction">
+              View Featured Scheme
+            </button>
+          </article>
+
+          <!-- 4. Senior Citizens -->
+          <article class="category-card" data-category-card="senior_citizens">
+            <div>
+              <div class="category-icon" aria-hidden="true">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                  <circle cx="12" cy="6" r="3"></circle>
+                  <path d="M9 21v-7l-2-2 2-3h6l2 3-2 2v7"></path>
+                </svg>
+              </div>
+              <h3 class="category-title" data-i18n="catSeniorTitle">Senior Citizens</h3>
+              <p class="category-desc" data-i18n="catSeniorDesc">Old-age pensions, healthcare assistance, and senior welfare services.</p>
+              <ul class="category-fields">
+                <li data-i18n="catSeniorF1">Age (60+ Years)</li>
+                <li data-i18n="catSeniorF2">BPL / Income Card</li>
+                <li data-i18n="catSeniorF3">Karnataka Residency</li>
+              </ul>
+            </div>
+            <button type="button" class="btn btn-outline btn-sm category-select-btn" data-select-category="senior_citizens" data-i18n="homeCatAction">
+              View Featured Scheme
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Schemes Section (1 per beneficiary category) -->
+    <section class="section section-subtle" id="schemes">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow" data-i18n="featuredEyebrow">Featured Schemes</span>
+            <h2 class="section-title" data-i18n="featuredTitle">Featured Schemes by Category</h2>
+            <p class="section-subtitle" data-i18n="featuredSubtitle">
+              One verified government scheme from each beneficiary category. Click any card to register on JANSETU.
+            </p>
+          </div>
+        </div>
+
+        <div class="schemes-grid" id="schemesGrid" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Rule-Based Eligibility Engine Overview -->
+    <section class="section" id="eligibility">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow" data-i18n="eligEyebrow">Transparent Logic</span>
+            <h2 class="section-title" data-i18n="eligTitle">Rule-Based Eligibility Engine</h2>
+            <p class="section-subtitle" data-i18n="eligSubtitle">
+              JANSETU evaluates your profile deterministically against verified rules—never black-box AI guesses—and explains every outcome.
+            </p>
+          </div>
+        </div>
+
+        <div class="eligibility-grid">
+          <article class="eligibility-card">
+            <span class="badge badge-match" data-i18n="eligMatchBadge">Potential Match</span>
+            <h3 data-i18n="eligMatchTitle">All Key Rules Satisfied</h3>
+            <p data-i18n="eligMatchDesc">
+              Your profile meets the baseline category, age, income, and residency conditions. Final approval always rests with the sanctioning government authority.
+            </p>
+          </article>
+
+          <article class="eligibility-card">
+            <span class="badge badge-verify" data-i18n="eligVerifyBadge">Needs Verification</span>
+            <h3 data-i18n="eligVerifyTitle">Missing or Conditional Fields</h3>
+            <p data-i18n="eligVerifyDesc">
+              Some optional or document-dependent criteria (such as certificate percentage or income proof) need confirmation before you apply.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Portal Call-to-Action -->
+    <section class="section">
+      <div class="container">
+        <div class="portal-cta">
+          <div>
+            <h2 data-i18n="ctaTitle">Ready to Build Your Personal Benefit Profile?</h2>
+          </div>
+          <div class="portal-cta-actions">
+            <button type="button" class="btn btn-primary" data-auth-action="register" data-i18n="ctaRegister">Citizen Registration</button>
+            <button type="button" class="btn btn-outline-inverse" data-auth-action="login" data-i18n="ctaLogin">Citizen Login</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand-box">
+            <img src="assets/images/jansetu-logo.jpg" alt="JANSETU Official Logo" class="footer-brand-logo" />
+          </div>
+          <p data-i18n="footerAbout">
+            JANSETU is a CSE mini project building an accessible, bilingual Karnataka Government Schemes information and deadline alert portal.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title" data-i18n="footerNavTitle">Quick Links</h3>
+          <ul class="footer-links">
+            <li><a href="#home" data-i18n="navHome">Home</a></li>
+            <li><a href="#categories" data-i18n="navCategories">Categories</a></li>
+            <li><a href="#schemes" data-i18n="homeSchemesNav">Featured Schemes</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title" data-i18n="footerCatTitle">Beneficiary Categories</h3>
+          <ul class="footer-links">
+            <li><button type="button" class="footer-link-btn" data-select-category="students" data-i18n="catStudentsTitle">Students</button></li>
+            <li><button type="button" class="footer-link-btn" data-select-category="women" data-i18n="catWomenTitle">Women</button></li>
+            <li><button type="button" class="footer-link-btn" data-select-category="pwd" data-i18n="catPwdTitle">Persons with Disabilities</button></li>
+            <li><button type="button" class="footer-link-btn" data-select-category="senior_citizens" data-i18n="catSeniorTitle">Senior Citizens</button></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title" data-i18n="footerNoteTitle">Important Notice</h3>
+          <p data-i18n="footerDisclaimer">
+            This portal provides informational assistance only and does not guarantee scheme sanction or government approval.
+          </p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span data-i18n="footerBottomLeft">JANSETU — Connecting People with Government Benefits.</span>
+        <span data-i18n="footerBottomRight">Phase 1: Frontend Foundation &amp; Homepage</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="js/firebase-config.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/schemes-kn.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

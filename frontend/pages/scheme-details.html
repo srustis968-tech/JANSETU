@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title data-i18n="pageTitleSchemeDetails">Scheme Details — JANSETU</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+Kannada:wght@400;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="../css/variables.css" />
+  <link rel="stylesheet" href="../css/base.css" />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="stylesheet" href="../css/scheme-details.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link" data-i18n="skipToContent">Skip to main content</a>
+
+  <!-- Top Utility Strip -->
+  <div class="gov-strip">
+    <div class="container gov-strip-inner">
+      <div class="gov-strip-note">
+        <span class="gov-strip-dot" aria-hidden="true"></span>
+        <span data-i18n="topNotice">Karnataka Government Schemes Information &amp; Alert System</span>
+      </div>
+      <div class="gov-strip-actions">
+        <div class="lang-switcher" role="group" aria-label="Language switcher" data-i18n-aria-label="ariaLangSwitcher">
+          <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">English</button>
+          <button type="button" class="lang-btn" data-lang="kn" aria-pressed="false">ಕನ್ನಡ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header">
+    <div class="container nav-bar">
+      <a href="../index.html" class="brand-link" aria-label="JANSETU Home">
+        <div class="brand-logo-wrap">
+          <img
+            src="../assets/images/jansetu-logo.jpg"
+            alt="JANSETU Official Logo"
+            class="brand-logo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='inline-flex';"
+          />
+          <span class="brand-logo-fallback">JANSETU</span>
+        </div>
+        <div class="brand-text">
+          <span class="brand-name">JANSETU</span>
+          <span class="brand-tagline" data-i18n="tagline">Connecting People with Government Benefits.</span>
+        </div>
+      </a>
+
+      <button
+        type="button"
+        class="nav-toggle"
+        id="navToggle"
+        aria-expanded="false"
+        aria-controls="navMenu"
+        aria-label="Toggle navigation menu"
+        data-i18n-aria-label="ariaToggleNav"
+      >
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+
+      <nav class="nav-menu" id="navMenu" aria-label="Primary navigation">
+        <ul class="nav-links">
+          <li><a href="../index.html" class="nav-link" data-i18n="navHome">Home</a></li>
+          <li><a href="dashboard.html" class="nav-link" data-i18n="navDashboard">Dashboard</a></li>
+          <li><a href="profile.html" class="nav-link" data-i18n="navProfile">Profile</a></li>
+          <li><a href="../index.html#schemes" class="nav-link" data-i18n="navSchemes">Search Schemes</a></li>
+        </ul>
+        <div class="nav-auth">
+          <a href="dashboard.html" class="btn btn-primary btn-sm" data-i18n="sdBackToDashboard">Back to Dashboard</a>
+          <a href="login.html" class="btn btn-outline btn-sm" data-i18n="btnLogin">Login</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main-content" class="sd-main">
+    <div class="container">
+      <div class="sd-top-nav">
+        <a href="dashboard.html" class="auth-back-link">&larr; <span data-i18n="sdBackToDashboard">Back to Dashboard</span></a>
+        <a href="../index.html#schemes" class="btn btn-outline btn-sm" data-i18n="sdBackToSchemes">Browse All Schemes</a>
+      </div>
+
+      <div id="schemeDetailsRoot"></div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-bottom">
+        <span data-i18n="footerBottomLeft">JANSETU — Connecting People with Government Benefits.</span>
+        <span data-i18n="footerDisclaimer">This portal provides informational assistance only and does not guarantee scheme sanction or government approval.</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="../js/firebase-config.js"></script>
+  <script src="../js/i18n.js"></script>
+  <script src="../js/schemes-kn.js"></script>
+  <script src="../js/scheme-details.js"></script>
+</body>
+</html>
