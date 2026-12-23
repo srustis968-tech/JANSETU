@@ -1,7 +1,6 @@
 const JANSETU_I18N = {
   en: {
     skipToContent: "Skip to main content",
-    topNotice: "Karnataka Government Schemes Information & Alert System",
     tagline: "Connecting People with Government Benefits.",
     navHome: "Home",
     navCategories: "Categories",
@@ -597,7 +596,6 @@ const JANSETU_I18N = {
   },
   kn: {
     skipToContent: "ಮುಖ್ಯ ವಿಷಯಕ್ಕೆ ತೆರಳಿ",
-    topNotice: "ಕರ್ನಾಟಕ ಸರ್ಕಾರದ ಯೋಜನೆಗಳ ಮಾಹಿತಿ ಮತ್ತು ಎಚ್ಚರಿಕೆ ವ್ಯವಸ್ಥೆ",
     tagline: "ಜನರನ್ನು ಸರ್ಕಾರಿ ಸೌಲಭ್ಯಗಳೊಂದಿಗೆ ಸಂಪರ್ಕಿಸುವುದು.",
     navHome: "ಮುಖಪುಟ",
     navCategories: "ವರ್ಗಗಳು",
